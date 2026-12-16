@@ -147,27 +147,6 @@ The project implements two approaches to managing conversation history:
 | `trim_messages()` | Retain system messages and the most recent conversation messages. |
 | `summarize_messages()` | Condense older conversation messages into a summary while retaining newer messages. |
 
-These mechanisms are experimental in the current implementation. Trimming is disabled, and the summarization counter needs to be updated per conversation turn before periodic summarization will work as intended.
-
-## Current Limitations
-
-- Conversation history is stored in memory and is lost when the program exits.
-- Prompts are limited to 10 locally estimated tokens and are converted to lowercase.
-- The local tokenizer may differ from the model's actual tokenizer.
-- Token tracking depends on API usage metadata; summarization calls are not included in the counters.
-- API errors and network failures do not yet have dedicated error handling.
-
-## Roadmap
-
-- [ ] Fix periodic conversation summarization.
-- [ ] Implement token-budget-based context management.
-- [ ] Add API error handling and retries.
-- [ ] Make the model and prompt limit configurable.
-- [ ] Add persistent conversation history using SQLite.
-- [ ] Add unit tests for message and token management.
-- [ ] Expose the chatbot through a FastAPI backend.
-- [ ] Containerize the application with Docker.
-
 ## Learning Objectives
 
 This project is a practical exploration of integrating LLM APIs into Python applications, managing conversational state, streaming responses, and controlling context and token consumption.
